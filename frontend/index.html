@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SPUDT | Smart Phishing URL Detection</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <div class="page">
+    <div class="center-box">
+
+      <h1 class="logo">SPUDT</h1>
+
+      <div class="scan-container">
+
+        <div class="search-box">
+          <input type="text" id="urlInput" placeholder="Scan a URL">
+          <span class="plus">+</span>
+        </div>
+
+        <div class="scan-row">
+          <button class="scan-btn" onclick="scanURL()">Scan</button>
+        </div>
+
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RESULT POPUP -->
+  <div id="resultPopup" class="popup hidden">
+    <div class="popup-card">
+      <span class="close" onclick="closePopup()">×</span>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+
+      <p class="popup-info">
+        Want to know why this URL is safe or malicious and view scan history?
+      </p>
+
+      <div class="popup-actions">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/scan.js"></script>
+</body>
+</html>

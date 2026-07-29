@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SPUDT | Admin Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/admin.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <h2 class="brand">SPUDT</h2>
+
+    <ul class="menu">
+      <li class="active" onclick="showAdminSection('dashboard')">Admin Dashboard</li>
+      <li onclick="showAdminSection('users')">Users</li>
+      <li onclick="showAdminSection('scans')">All Scans</li>
+      <li onclick="showAdminSection('reports')">Threat Reports</li>
+      <li onclick="showAdminSection('settings')">Settings</li>
+    </ul>
+
+    <p class="footer-text">
+      Admin Panel<br>
+      System Security
+    </p>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+
+    <!-- ===== TOP BAR ===== -->
+    <div class="topbar">
+      <h1>Admin Dashboard</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- ================= DASHBOARD SECTION ================= -->
+    <section id="adminDashboardSection">
+
+      <div class="admin-stats">
+        <div class="card">
+          <h4>Total Users</h4>
+          <span id="adminUsers">0</span>
+        </div>
+
+        <div class="card">
+          <h4>Total Scans</h4>
+          <span id="adminScans">0</span>
+        </div>
+
+        <div class="card danger">
+          <h4>Malicious Threats</h4>
+          <span id="adminMalicious">0</span>
+        </div>
+
+        <div class="card success">
+          <h4>Safe URLs</h4>
+          <span id="adminSafe">0</span>
+        </div>
+      </div>
+
+      <!-- ===== CHARTS ===== -->
+      <div class="charts">
+
+        <div class="chart-box">
+          <h3>System Scan Activity (Weekly)</h3>
+          <canvas id="adminLineChart"></canvas>
+        </div>
+
+        <div class="chart-box donut">
+          <h3>Alerts By Severity</h3>
+          <canvas id="adminDonutChart"></canvas>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= USERS SECTION ================= -->
+    <section id="adminUsersSection" style="display:none;">
+      <div class="history">
+        <h3>Users Overview</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Total Scans</th>
+              <th>Malicious</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable">
+            <!-- admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= ALL SCANS SECTION ================= -->
+    <section id="adminScansSection" style="display:none;">
+      <div class="history">
+        <h3>All Scan Records</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Target</th>
+              <th>Result</th>
+              <th>Severity</th>
+              <th>Confidence</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="scansTable">
+            <!-- admin.js -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= REPORTS SECTION ================= -->
+    <section id="adminReportsSection" style="display:none;">
+      <h3>Threat Reports</h3>
+      <p>System-wide phishing activity and high risk alerts.</p>
+    </section>
+
+    <!-- ================= SETTINGS SECTION ================= -->
+    <section id="adminSettingsSection" style="display:none;">
+      <h3>Settings</h3>
+      <p>Admin configuration panel.</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- JS -->
+<script src="js/admin.js"></script>
+
+<script>
+function showAdminSection(section) {
+  const sections = [
+    "adminDashboardSection",
+    "adminUsersSection",
+    "adminScansSection",
+    "adminReportsSection",
+    "adminSettingsSection"
+  ];
+
+  sections.forEach(id => {
+    document.getElementById(id).style.display = "none";
+  });
+
+  if (section === "dashboard")
+    document.getElementById("adminDashboardSection").style.display = "block";
+  if (section === "users")
+    document.getElementById("adminUsersSection").style.display = "block";
+  if (section === "scans")
+    document.getElementById("adminScansSection").style.display = "block";
+  if (section === "reports")
+    document.getElementById("adminReportsSection").style.display = "block";
+  if (section === "settings")
+    document.getElementById("adminSettingsSection").style.display = "block";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  showAdminSection("dashboard");
+});
+</script>
+
+</body>
+</html>

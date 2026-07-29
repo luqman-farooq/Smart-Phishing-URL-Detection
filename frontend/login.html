@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SPUDT | Login</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+    <div class="auth-box">
+
+        <h1>SPUDT</h1>
+        <p class="subtitle">Welcome back</p>
+
+        <input type="email" id="email" placeholder="Email Address">
+<input type="password" id="password" placeholder="Password">
+
+<button class="login-btn" onclick="loginUser()">Login</button>
+
+<div class="forgot-wrap">
+  <a href="forgot-password.html" class="forgot-link">Forgot Password?</a>
+</div>
+
+        <p class="or-text">OR</p>
+
+        <button class="google-btn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg">
+            Continue with Google
+        </button>
+
+        <div class="auth-footer">
+            Don’t have an account? <a href="signup.html">Sign Up</a>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>

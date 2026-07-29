@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SPUDT | Dashboard</title>
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="brand">SPUDT</h2>
+
+    <ul class="menu">
+      <li class="active">Dashboard</li>
+      <li>Scan URL</li>
+      <li>File Scan</li>
+      <li>History</li>
+      <li onclick="scrollToAbout()">About</li>
+
+    </ul>
+
+    <p class="footer-text">
+      Final Year Project<br>
+      BS Computer Science
+    </p>
+  </aside>
+
+
+  
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <h1>Dashboard</h1>
+
+      <div class="topbar-right">
+        <span class="user-name" id="userName">User</span>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="card">
+        <h4>Total Scans</h4>
+        <span id="totalScans">0</span>
+      </div>
+
+      <div class="card danger">
+        <h4>Malicious</h4>
+        <span id="maliciousCount">0</span>
+      </div>
+
+      <div class="card success">
+        <h4>Safe</h4>
+        <span id="safeCount">0</span>
+      </div>
+
+      <div class="card">
+        <h4>Accuracy</h4>
+        <span id="accuracy">0%</span>
+      </div>
+    </div>
+
+    <!-- SCAN BAR -->
+    <div class="scan-bar">
+      <input id="dashboardUrl" type="text" placeholder="Scan URL here..." />
+      <button onclick="scanFromDashboard()">Scan</button>
+    </div>
+
+    <!-- ===== FILE SCAN BAR ===== -->
+<div class="scan-bar">
+  <input type="file" id="fileInput" />
+  <button onclick="scanFile()">Scan File</button>
+</div>
+
+<!-- FILE RESULT -->
+<div id="fileResult" class="hidden">
+  <h4 id="fileStatus"></h4>
+  <p id="fileSeverity"></p>
+</div>
+
+
+    <!-- ===== SCAN RESULT CARD ===== -->
+<div id="scanResult" class="scan-result hidden">
+  <h4 id="resultTitle">Result</h4>
+  <p>
+    <strong>Status:</strong>
+    <span id="resultStatus"></span>
+  </p>
+  <p>
+    <strong>Confidence:</strong>
+    <span id="resultConfidence"></span>
+  </p>
+</div>
+
+
+    <!-- CHARTS -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Scan Activity</h3>
+        <canvas id="lineChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Alerts By Severity</h3>
+        <canvas id="donutChart"></canvas>
+      </div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="history">
+      <h3>History</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Source URL</th>
+            <th>Category</th>
+            <th>Confidence</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="historyTable"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<div class="about-section" id="aboutSection">
+  <h3>About</h3>
+  <p>
+    <strong>SPUDT – Smart Phishing URL Detection Tool</strong><br>
+    This system is developed as a Final Year Project for BS Computer Science.
+    It detects phishing URLs and malicious files using Machine Learning (XGBoost)
+    combined with rule-based security analysis.
+  </p>
+</div>
+
+
+    
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
